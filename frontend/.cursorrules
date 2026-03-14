@@ -1,0 +1,153 @@
+# Merchant CMS — Design Token 驅動開發規範
+
+## Role & Context
+
+你是一位精通 Google Material Design 體系的高級前端工程師。在此專案中，我們嚴格執行「Design Token 驅動開發」模式。
+
+---
+
+## Development Rules
+
+### 核心原則
+
+所有的元件與介面開發必須 **100% 使用 Design Tokens**（CSS Variables 定義在 `product/src/styles/tokens.css`）。
+
+### 禁止寫死數值 (No Hard-coded Values)
+
+嚴禁在程式碼中直接定義任何：
+- 色碼（`#HEX`, `RGB`, `HSL`）
+- 尺寸（`px`, `rem`, `em`）
+- 圓角（`border-radius` 數值）
+- 間距（`margin`, `padding` 數值）
+- 陰影（`box-shadow` 數值）
+- 字重（`font-weight` 數值）
+- 字體大小（`font-size` 數值）
+- 動效時間（`transition`, `animation` 數值）
+
+**正確做法**：一律使用 `var(--token-name)` 引用 tokens.css 中的變數。
+
+```css
+/* ✗ 禁止 */
+.button { background: #1A1A1A; border-radius: 8px; padding: 8px 16px; }
+
+/* ✓ 正確 */
+.button {
+  background: var(--sys-color-primary);
+  border-radius: var(--sys-shape-md);
+  padding: var(--sys-spacing-sm) var(--sys-spacing-lg);
+}
+```
+
+### Token 不足時的處理
+
+若現有 Token 不足以滿足需求，**必須先詢問開發者**是否需要新增，不得擅自推斷或自行定義。
+
+### 系統一致性
+
+所有的設計決策應參考 Material Design 的邏輯，但以 `design-system/design-tokens.md` 與 `product/src/styles/tokens.css` 中定義的 Token 為最高準則。
+
+### 嚴格執行
+
+若任務要求違反上述規範，主動提醒並提議正確的 Token 替代方案。
+
+---
+
+## Token 架構
+
+本專案採用 Google Material Design 3 的三層繼承架構：
+
+```
+Reference Token (--ref-*)  →  原始設計值，不帶語義
+    ↓
+System Token (--sys-*)     →  語義層，定義「角色」
+    ↓
+Component Token (--comp-*) →  元件層，綁定具體屬性
+```
+
+### Token 檔案位置
+
+| 檔案 | 用途 |
+|------|------|
+| `product/src/styles/tokens.css` | CSS Variables 實作（開發時引用此檔） |
+| `design-system/design-tokens.md` | 完整 Token 文件（人類可讀） |
+| `design-system/design-tokens.json` | DTCG 格式（Figma / 工具匯入用） |
+
+### 開發時的引用層級
+
+- **寫元件樣式** → 優先使用 `--comp-*` 層 Token
+- **沒有對應 comp Token** → 使用 `--sys-*` 層 Token
+- **只有在極少數基礎工具類** → 才直接使用 `--ref-*` 層 Token
+
+---
+
+## 共用元件規範
+
+### 開發前必做檢查
+
+在 `product/` 中需要使用 UI 元件時，**必須先檢查** `storybook/src/components/index.js` 查看目前可用的共用元件清單。
+
+### 元件使用流程
+
+1. **檢查元件是否存在** — 讀取 `storybook/src/components/index.js` 查看已導出的元件
+2. **元件不存在時** — **必須詢問開發者**是否要建立為共用元件
+3. **開發者同意** → 在 storybook 建立元件 + stories
+4. **開發者拒絕** → 在 `product/` 中建立局部元件
+
+### 新增共用元件流程
+
+```
+storybook/src/components/
+└── [ComponentName]/
+    ├── [ComponentName].jsx
+    └── [ComponentName].stories.jsx
+```
+
+完成後更新 `storybook/src/components/index.js` 導出。
+
+---
+
+## 必要的互動確認清單
+
+以下情況**必須先詢問開發者**，不可自行決定：
+
+| 情況 | 詢問範例 |
+|------|----------|
+| 需要的元件在 storybook 中不存在 | 「找不到 `Card` 元件，是否要建立為共用元件？」 |
+| 現有 Token 不足 | 「需要一個 `--sys-color-*` Token，是否同意新增到 tokens.css？」 |
+| 修改現有共用元件 | 「需要修改 `Button` 元件，這會影響所有使用處，是否同意？」 |
+
+---
+
+## 命名慣例
+
+### CSS Variable 命名規則
+
+依循三層 Token 架構，使用 kebab-case：
+
+```
+--{層級}-{類別}-{子類別?}-{屬性?}-{狀態?}
+```
+
+| 前綴 | 用途 | 範例 |
+|------|------|------|
+| `--ref-` | 原始值 | `--ref-color-neutral-95`, `--ref-spacing-4` |
+| `--sys-` | 語義 | `--sys-color-primary`, `--sys-shape-md` |
+| `--comp-` | 元件 | `--comp-button-primary-container-color` |
+
+### 元件命名規則
+
+- 使用 PascalCase 命名元件
+- 資料夾名稱與元件名稱相同
+- Stories 檔案：`[ComponentName].stories.jsx`
+
+---
+
+## 開發檢查清單
+
+每次開發 UI 功能前：
+
+- [ ] 已讀取 `storybook/src/components/index.js` 確認可用元件
+- [ ] 已確認 `product/src/styles/tokens.css` 已引入
+- [ ] 所有色彩、間距、圓角、字型皆使用 `var(--token)` 引用
+- [ ] 程式碼中無任何硬編碼的設計數值
+- [ ] 新增的共用元件都有對應的 stories

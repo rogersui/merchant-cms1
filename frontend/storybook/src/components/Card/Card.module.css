@@ -1,0 +1,145 @@
+/* ── Base Card ── */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--comp-card-gap);
+  background: var(--comp-card-bg);
+  border-radius: var(--comp-card-shape);
+  padding: var(--comp-card-padding);
+  font-family: var(--ref-font-family-primary);
+  transition:
+    box-shadow var(--sys-motion-duration-fast) var(--sys-motion-easing-standard),
+    border-color var(--sys-motion-duration-fast) var(--sys-motion-easing-standard);
+}
+
+.noPadding {
+  padding: 0;
+}
+
+/* ── Variant: Default ── */
+
+.default {
+  border: var(--comp-card-border-width) solid var(--comp-card-border);
+  box-shadow: var(--comp-card-elevation);
+}
+
+/* ── Variant: Outlined ── */
+
+.outlined {
+  border: var(--comp-card-border-width) solid var(--comp-card-border);
+  box-shadow: none;
+}
+
+/* ── Variant: Elevated ── */
+
+.elevated {
+  border: none;
+  box-shadow: var(--comp-card-elevation);
+}
+
+/* ── Interactive ── */
+
+.interactive {
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  appearance: none;
+}
+
+.interactive:hover {
+  box-shadow: var(--comp-card-elevation-hover);
+}
+
+.interactive:focus-visible {
+  outline: var(--sys-state-focus-outline-width) solid var(--sys-color-primary);
+  outline-offset: var(--sys-state-focus-outline-offset);
+}
+
+/* ── Card Sections ── */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sys-spacing-md);
+}
+
+.headerContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.headerAction {
+  flex-shrink: 0;
+}
+
+.body {
+  flex: 1;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: var(--sys-spacing-sm);
+  padding-top: var(--sys-spacing-md);
+  border-top: var(--ref-border-width-thin) solid var(--sys-color-outline);
+}
+
+/* ── StatCard ── */
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--comp-card-stat-gap);
+  background: var(--comp-card-stat-bg);
+  border-radius: var(--comp-card-stat-shape);
+  padding: var(--comp-card-stat-padding);
+  border: var(--comp-card-border-width) solid var(--comp-card-border);
+  font-family: var(--ref-font-family-primary);
+}
+
+.statHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.statTitle {
+  font-size: var(--comp-card-stat-title-size);
+  font-weight: var(--comp-card-stat-title-weight);
+  color: var(--comp-card-stat-title-color);
+}
+
+.statIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--sys-icon-size-md);
+  height: var(--sys-icon-size-md);
+  color: var(--sys-color-on-surface-subtle);
+}
+
+.statValue {
+  font-size: var(--comp-card-stat-value-size);
+  font-weight: var(--comp-card-stat-value-weight);
+  color: var(--comp-card-stat-value-color);
+  line-height: var(--ref-line-height-tight);
+}
+
+.statChange {
+  font-size: var(--sys-typescale-caption-size);
+  font-weight: var(--ref-font-weight-medium);
+}
+
+.change-positive {
+  color: var(--sys-color-success);
+}
+
+.change-negative {
+  color: var(--sys-color-error);
+}
+
+.change-neutral {
+  color: var(--sys-color-on-surface-subtle);
+}

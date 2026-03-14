@@ -1,0 +1,557 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Tokens" />
+
+<div style={{
+  background: 'linear-gradient(135deg, #F7F5F2 0%, #FAF8F5 50%, #EFF6FF 100%)',
+  borderRadius: '16px',
+  padding: '48px',
+  marginBottom: '40px',
+  border: '1px solid #EDEBE8',
+}}>
+  <div style={{
+    display: 'inline-block',
+    fontSize: '11px',
+    fontWeight: 600,
+    textTransform: 'uppercase',
+    letterSpacing: '2px',
+    color: '#3B82F6',
+    background: '#EFF6FF',
+    padding: '4px 12px',
+    borderRadius: '9999px',
+    marginBottom: '16px',
+    border: '1px solid #DBEAFE',
+  }}>
+    Design Tokens
+  </div>
+  <h1 style={{
+    fontFamily: "'Inter', sans-serif",
+    fontSize: '30px',
+    fontWeight: 700,
+    color: '#1A1A1A',
+    margin: '0 0 12px 0',
+    lineHeight: 1.2,
+  }}>
+    Token Overview
+  </h1>
+  <p style={{
+    fontFamily: "'Inter', sans-serif",
+    fontSize: '15px',
+    color: '#6B6966',
+    margin: 0,
+    lineHeight: 1.6,
+    maxWidth: '640px',
+  }}>
+    此頁總覽 Spacing、Sizing、Shape、Elevation、Border、Opacity、Motion 與 Grid 等所有非色彩 / 非字型 Token。所有數值遵循 4px Grid 基準。
+  </p>
+</div>
+
+<div style={{
+  background: '#FFF5F0',
+  border: '1px solid #FFEDD5',
+  borderRadius: '12px',
+  padding: '16px 20px',
+  marginBottom: '40px',
+  display: 'flex',
+  gap: '12px',
+  alignItems: 'flex-start',
+}}>
+  <span style={{ fontSize: '16px', flexShrink: 0, marginTop: '2px' }}>&#9888;&#65039;</span>
+  <div style={{ fontSize: '13px', color: '#6B6966', lineHeight: 1.6 }}>
+    <strong style={{ color: '#1A1A1A' }}>Token 驅動開發原則</strong>
+    <br />
+    所有樣式數值必須透過 <code>var(--token-name)</code> 引用，嚴禁硬編碼任何 px、rem 或色碼。
+  </div>
+</div>
+
+---
+
+## Spacing
+
+<p style={{ fontSize: '14px', color: '#6B6966', lineHeight: 1.6, marginBottom: '24px' }}>
+  基於 4px grid 的間距系統，從 0px 到 64px 共 12 個級距。System 層提供語義化名稱。
+</p>
+
+<div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '16px' }}>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+    <code style={{ width: '200px', fontSize: '12px', color: '#6B6966', flexShrink: 0 }}>--sys-spacing-xs</code>
+    <div style={{ width: '4px', height: '20px', background: '#F97316', borderRadius: '4px', flexShrink: 0 }}></div>
+    <span style={{ fontSize: '11px', color: '#9C9893', width: '40px' }}>4px</span>
+    <span style={{ fontSize: '11px', color: '#B8B5B0' }}>圖標與文字間距</span>
+  </div>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+    <code style={{ width: '200px', fontSize: '12px', color: '#6B6966', flexShrink: 0 }}>--sys-spacing-sm</code>
+    <div style={{ width: '8px', height: '20px', background: '#F97316', borderRadius: '4px', flexShrink: 0 }}></div>
+    <span style={{ fontSize: '11px', color: '#9C9893', width: '40px' }}>8px</span>
+    <span style={{ fontSize: '11px', color: '#B8B5B0' }}>緊湊元素間距</span>
+  </div>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+    <code style={{ width: '200px', fontSize: '12px', color: '#6B6966', flexShrink: 0 }}>--sys-spacing-md</code>
+    <div style={{ width: '12px', height: '20px', background: '#F97316', borderRadius: '4px', flexShrink: 0 }}></div>
+    <span style={{ fontSize: '11px', color: '#9C9893', width: '40px' }}>12px</span>
+    <span style={{ fontSize: '11px', color: '#B8B5B0' }}>導航項間距、表格行內距</span>
+  </div>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+    <code style={{ width: '200px', fontSize: '12px', color: '#6B6966', flexShrink: 0 }}>--sys-spacing-lg</code>
+    <div style={{ width: '16px', height: '20px', background: '#F97316', borderRadius: '4px', flexShrink: 0 }}></div>
+    <span style={{ fontSize: '11px', color: '#9C9893', width: '40px' }}>16px</span>
+    <span style={{ fontSize: '11px', color: '#B8B5B0' }}>基礎區塊間距</span>
+  </div>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+    <code style={{ width: '200px', fontSize: '12px', color: '#6B6966', flexShrink: 0 }}>--sys-spacing-xl</code>
+    <div style={{ width: '20px', height: '20px', background: '#F97316', borderRadius: '4px', flexShrink: 0 }}></div>
+    <span style={{ fontSize: '11px', color: '#9C9893', width: '40px' }}>20px</span>
+    <span style={{ fontSize: '11px', color: '#B8B5B0' }}>卡片內距</span>
+  </div>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+    <code style={{ width: '200px', fontSize: '12px', color: '#6B6966', flexShrink: 0 }}>--sys-spacing-2xl</code>
+    <div style={{ width: '24px', height: '20px', background: '#F97316', borderRadius: '4px', flexShrink: 0 }}></div>
+    <span style={{ fontSize: '11px', color: '#9C9893', width: '40px' }}>24px</span>
+    <span style={{ fontSize: '11px', color: '#B8B5B0' }}>區塊間距、頁面邊距</span>
+  </div>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+    <code style={{ width: '200px', fontSize: '12px', color: '#6B6966', flexShrink: 0 }}>--sys-spacing-3xl</code>
+    <div style={{ width: '32px', height: '20px', background: '#F97316', borderRadius: '4px', flexShrink: 0 }}></div>
+    <span style={{ fontSize: '11px', color: '#9C9893', width: '40px' }}>32px</span>
+    <span style={{ fontSize: '11px', color: '#B8B5B0' }}>大區塊間距</span>
+  </div>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+    <code style={{ width: '200px', fontSize: '12px', color: '#6B6966', flexShrink: 0 }}>--sys-spacing-4xl</code>
+    <div style={{ width: '40px', height: '20px', background: '#F97316', borderRadius: '4px', flexShrink: 0 }}></div>
+    <span style={{ fontSize: '11px', color: '#9C9893', width: '40px' }}>40px</span>
+    <span style={{ fontSize: '11px', color: '#B8B5B0' }}>頂部 / 底部留白</span>
+  </div>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+    <code style={{ width: '200px', fontSize: '12px', color: '#6B6966', flexShrink: 0 }}>--sys-spacing-5xl</code>
+    <div style={{ width: '48px', height: '20px', background: '#F97316', borderRadius: '4px', flexShrink: 0 }}></div>
+    <span style={{ fontSize: '11px', color: '#9C9893', width: '40px' }}>48px</span>
+    <span style={{ fontSize: '11px', color: '#B8B5B0' }}>主佈局分隔</span>
+  </div>
+</div>
+
+---
+
+## Sizing
+
+<p style={{ fontSize: '14px', color: '#6B6966', lineHeight: 1.6, marginBottom: '24px' }}>
+  元件標準尺寸，用於按鈕高度、輸入框高度、表格行高等。
+</p>
+
+<div style={{ display: 'flex', gap: '16px', alignItems: 'flex-end', marginBottom: '16px', flexWrap: 'wrap' }}>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{ width: '24px', height: '24px', background: '#3B82F6', borderRadius: '6px', opacity: 0.15 }}></div>
+    <div style={{ width: '24px', height: '24px', background: '#3B82F6', borderRadius: '6px' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>xs</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>24px</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{ width: '32px', height: '32px', background: '#3B82F6', borderRadius: '6px' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>sm</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>32px</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{ width: '40px', height: '40px', background: '#3B82F6', borderRadius: '8px' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>md</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>40px</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{ width: '48px', height: '48px', background: '#3B82F6', borderRadius: '8px' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>lg</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>48px</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{ width: '56px', height: '56px', background: '#3B82F6', borderRadius: '8px' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>xl</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>56px</span>
+  </div>
+</div>
+
+<div style={{ fontSize: '12px', color: '#9C9893', marginBottom: '8px' }}>
+  Token: <code>--ref-sizing-xs</code> ~ <code>--ref-sizing-xl</code>
+</div>
+
+---
+
+## Shape / Border Radius
+
+<p style={{ fontSize: '14px', color: '#6B6966', lineHeight: 1.6, marginBottom: '24px' }}>
+  統一的圓角系統，從無圓角到完全圓角，確保介面元素形狀一致。
+</p>
+
+<div style={{ display: 'flex', gap: '20px', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap' }}>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{ width: '64px', height: '48px', background: '#F7F5F2', border: '2px solid #D6D3CE', borderRadius: '0px' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>none</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>0px</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{ width: '64px', height: '48px', background: '#F7F5F2', border: '2px solid #D6D3CE', borderRadius: '4px' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>xs</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>4px</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{ width: '64px', height: '48px', background: '#F7F5F2', border: '2px solid #D6D3CE', borderRadius: '8px' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>md</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>8px</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{ width: '64px', height: '48px', background: '#F7F5F2', border: '2px solid #D6D3CE', borderRadius: '12px' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>lg</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>12px</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{ width: '64px', height: '48px', background: '#F7F5F2', border: '2px solid #D6D3CE', borderRadius: '16px' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>xl</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>16px</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{ width: '64px', height: '48px', background: '#F7F5F2', border: '2px solid #D6D3CE', borderRadius: '9999px' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>full</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>9999px</span>
+  </div>
+</div>
+
+<div style={{ fontSize: '12px', color: '#9C9893', marginBottom: '8px' }}>
+  Token: <code>--sys-shape-xs</code> ~ <code>--sys-shape-full</code>
+</div>
+
+---
+
+## Elevation / Shadow
+
+<p style={{ fontSize: '14px', color: '#6B6966', lineHeight: 1.6, marginBottom: '24px' }}>
+  5 級陰影層級，從無陰影（平面元素）到最高層級（Toast、全局通知）。
+</p>
+
+<div style={{ display: 'flex', gap: '20px', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap' }}>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+    <div style={{ width: '80px', height: '56px', background: '#FFFFFF', borderRadius: '12px', border: '1px solid #EDEBE8' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>none</code>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+    <div style={{ width: '80px', height: '56px', background: '#FFFFFF', borderRadius: '12px', boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>low</code>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+    <div style={{ width: '80px', height: '56px', background: '#FFFFFF', borderRadius: '12px', boxShadow: '0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04)' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>medium</code>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+    <div style={{ width: '80px', height: '56px', background: '#FFFFFF', borderRadius: '12px', boxShadow: '0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.04)' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>high</code>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+    <div style={{ width: '80px', height: '56px', background: '#FFFFFF', borderRadius: '12px', boxShadow: '0 10px 15px rgba(0,0,0,0.08), 0 4px 6px rgba(0,0,0,0.03)' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>highest</code>
+  </div>
+</div>
+
+<div style={{ fontSize: '12px', color: '#9C9893', marginBottom: '8px' }}>
+  Token: <code>--sys-elevation-none</code> ~ <code>--sys-elevation-highest</code>
+</div>
+
+---
+
+## Border Width
+
+<p style={{ fontSize: '14px', color: '#6B6966', lineHeight: 1.6, marginBottom: '24px' }}>
+  三種邊框寬度，分別用於無邊框、標準邊框與 Focus 強調邊框。
+</p>
+
+<div style={{ display: 'flex', gap: '24px', marginBottom: '16px', flexWrap: 'wrap' }}>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{ width: '80px', height: '48px', background: '#FFFFFF', borderRadius: '8px', border: '0px solid #D6D3CE' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>none</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>0px</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{ width: '80px', height: '48px', background: '#FFFFFF', borderRadius: '8px', border: '1px solid #D6D3CE' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>thin</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>1px</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{ width: '80px', height: '48px', background: '#FFFFFF', borderRadius: '8px', border: '2px solid #1A1A1A' }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>medium</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>2px</span>
+  </div>
+</div>
+
+<div style={{ fontSize: '12px', color: '#9C9893', marginBottom: '8px' }}>
+  Token: <code>--ref-border-width-none</code> / <code>thin</code> / <code>medium</code>
+</div>
+
+---
+
+## Opacity
+
+<p style={{ fontSize: '14px', color: '#6B6966', lineHeight: 1.6, marginBottom: '24px' }}>
+  互動狀態與遮罩層的透明度預設值。
+</p>
+
+<div style={{ display: 'flex', gap: '16px', marginBottom: '16px', flexWrap: 'wrap' }}>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', width: '90px' }}>
+    <div style={{ width: '64px', height: '40px', borderRadius: '8px', position: 'relative', overflow: 'hidden', border: '1px solid #EDEBE8' }}>
+      <div style={{ position: 'absolute', inset: 0, background: '#1A1A1A', opacity: 0.08 }}></div>
+    </div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>hover</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>0.08</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', width: '90px' }}>
+    <div style={{ width: '64px', height: '40px', borderRadius: '8px', position: 'relative', overflow: 'hidden', border: '1px solid #EDEBE8' }}>
+      <div style={{ position: 'absolute', inset: 0, background: '#1A1A1A', opacity: 0.12 }}></div>
+    </div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>focus</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>0.12</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', width: '90px' }}>
+    <div style={{ width: '64px', height: '40px', borderRadius: '8px', position: 'relative', overflow: 'hidden', border: '1px solid #EDEBE8' }}>
+      <div style={{ position: 'absolute', inset: 0, background: '#1A1A1A', opacity: 0.16 }}></div>
+    </div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>pressed</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>0.16</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', width: '90px' }}>
+    <div style={{ width: '64px', height: '40px', borderRadius: '8px', position: 'relative', overflow: 'hidden', border: '1px solid #EDEBE8' }}>
+      <div style={{ position: 'absolute', inset: 0, background: '#1A1A1A', opacity: 0.38 }}></div>
+    </div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>disabled</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>0.38</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', width: '90px' }}>
+    <div style={{ width: '64px', height: '40px', borderRadius: '8px', position: 'relative', overflow: 'hidden', border: '1px solid #EDEBE8' }}>
+      <div style={{ position: 'absolute', inset: 0, background: '#1A1A1A', opacity: 0.4 }}></div>
+    </div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>overlay</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>0.40</span>
+  </div>
+</div>
+
+<div style={{ fontSize: '12px', color: '#9C9893', marginBottom: '8px' }}>
+  Token: <code>--ref-opacity-hover</code> / <code>focus</code> / <code>pressed</code> / <code>disabled</code> / <code>overlay</code>
+</div>
+
+---
+
+## Motion / Duration
+
+<p style={{ fontSize: '14px', color: '#6B6966', lineHeight: 1.6, marginBottom: '24px' }}>
+  動效時間與緩動曲線，確保介面過渡自然一致。
+</p>
+
+<div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '24px' }}>
+  <div style={{
+    display: 'flex',
+    alignItems: 'center',
+    gap: '16px',
+    background: '#FFFFFF',
+    border: '1px solid #EDEBE8',
+    borderRadius: '8px',
+    padding: '12px 16px',
+  }}>
+    <code style={{ width: '200px', fontSize: '12px', color: '#6B6966', flexShrink: 0 }}>--sys-motion-duration-fast</code>
+    <div style={{ flex: 1, height: '6px', background: '#F7F5F2', borderRadius: '3px', overflow: 'hidden' }}>
+      <div style={{ width: '15%', height: '100%', background: '#8B5CF6', borderRadius: '3px' }}></div>
+    </div>
+    <span style={{ fontSize: '12px', color: '#1A1A1A', fontWeight: 500, width: '60px', textAlign: 'right' }}>150ms</span>
+    <span style={{ fontSize: '11px', color: '#9C9893', width: '120px' }}>hover, toggle</span>
+  </div>
+  <div style={{
+    display: 'flex',
+    alignItems: 'center',
+    gap: '16px',
+    background: '#FFFFFF',
+    border: '1px solid #EDEBE8',
+    borderRadius: '8px',
+    padding: '12px 16px',
+  }}>
+    <code style={{ width: '200px', fontSize: '12px', color: '#6B6966', flexShrink: 0 }}>--sys-motion-duration-normal</code>
+    <div style={{ flex: 1, height: '6px', background: '#F7F5F2', borderRadius: '3px', overflow: 'hidden' }}>
+      <div style={{ width: '25%', height: '100%', background: '#8B5CF6', borderRadius: '3px' }}></div>
+    </div>
+    <span style={{ fontSize: '12px', color: '#1A1A1A', fontWeight: 500, width: '60px', textAlign: 'right' }}>250ms</span>
+    <span style={{ fontSize: '11px', color: '#9C9893', width: '120px' }}>展開、切換</span>
+  </div>
+  <div style={{
+    display: 'flex',
+    alignItems: 'center',
+    gap: '16px',
+    background: '#FFFFFF',
+    border: '1px solid #EDEBE8',
+    borderRadius: '8px',
+    padding: '12px 16px',
+  }}>
+    <code style={{ width: '200px', fontSize: '12px', color: '#6B6966', flexShrink: 0 }}>--sys-motion-duration-slow</code>
+    <div style={{ flex: 1, height: '6px', background: '#F7F5F2', borderRadius: '3px', overflow: 'hidden' }}>
+      <div style={{ width: '40%', height: '100%', background: '#8B5CF6', borderRadius: '3px' }}></div>
+    </div>
+    <span style={{ fontSize: '12px', color: '#1A1A1A', fontWeight: 500, width: '60px', textAlign: 'right' }}>400ms</span>
+    <span style={{ fontSize: '11px', color: '#9C9893', width: '120px' }}>Modal、頁面</span>
+  </div>
+</div>
+
+<div style={{
+  background: '#F7F5F2',
+  borderRadius: '8px',
+  padding: '16px 20px',
+  marginBottom: '8px',
+}}>
+  <div style={{ fontSize: '12px', fontWeight: 500, color: '#1A1A1A', marginBottom: '8px' }}>Easing Curves</div>
+  <div style={{ fontSize: '12px', color: '#6B6966', lineHeight: 1.8 }}>
+    <code>--sys-motion-easing-standard</code> — cubic-bezier(0.4, 0, 0.2, 1) — 通用標準緩動
+  </div>
+  <div style={{ fontSize: '12px', color: '#6B6966', lineHeight: 1.8 }}>
+    <code>--ref-easing-decelerate</code> — cubic-bezier(0.0, 0, 0.2, 1) — 進場動畫
+  </div>
+  <div style={{ fontSize: '12px', color: '#6B6966', lineHeight: 1.8 }}>
+    <code>--ref-easing-accelerate</code> — cubic-bezier(0.4, 0, 1, 1) — 離場動畫
+  </div>
+</div>
+
+---
+
+## Grid & Layout
+
+<p style={{ fontSize: '14px', color: '#6B6966', lineHeight: 1.6, marginBottom: '24px' }}>
+  側邊欄 + 主內容區的佈局系統，搭配三個響應式斷點。
+</p>
+
+<div style={{
+  background: '#FFFFFF',
+  border: '1px solid #EDEBE8',
+  borderRadius: '12px',
+  padding: '24px',
+  marginBottom: '16px',
+}}>
+  <div style={{ display: 'flex', gap: '4px', height: '120px', marginBottom: '16px' }}>
+    <div style={{
+      width: '80px',
+      background: '#FAF8F5',
+      borderRadius: '8px',
+      border: '1px dashed #D6D3CE',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontSize: '10px',
+      color: '#9C9893',
+      flexShrink: 0,
+    }}>
+      252px
+    </div>
+    <div style={{
+      flex: 1,
+      background: '#FFFFFF',
+      borderRadius: '8px',
+      border: '1px dashed #D6D3CE',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontSize: '10px',
+      color: '#9C9893',
+      gap: '4px',
+    }}>
+      <span>Content Area</span>
+      <span style={{ fontSize: '9px' }}>max-width: 1280px</span>
+      <span style={{ fontSize: '9px' }}>padding: 24px</span>
+    </div>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <code style={{ fontSize: '11px', color: '#6B6966', width: '260px' }}>--sys-grid-sidebar-width</code>
+      <span style={{ fontSize: '11px', color: '#9C9893' }}>252px</span>
+    </div>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <code style={{ fontSize: '11px', color: '#6B6966', width: '260px' }}>--sys-grid-sidebar-width-collapsed</code>
+      <span style={{ fontSize: '11px', color: '#9C9893' }}>64px</span>
+    </div>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <code style={{ fontSize: '11px', color: '#6B6966', width: '260px' }}>--sys-grid-content-padding</code>
+      <span style={{ fontSize: '11px', color: '#9C9893' }}>24px (sys-spacing-2xl)</span>
+    </div>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <code style={{ fontSize: '11px', color: '#6B6966', width: '260px' }}>--sys-grid-content-max-width</code>
+      <span style={{ fontSize: '11px', color: '#9C9893' }}>1280px</span>
+    </div>
+  </div>
+</div>
+
+<div style={{
+  background: '#F7F5F2',
+  borderRadius: '8px',
+  padding: '16px 20px',
+  marginBottom: '8px',
+}}>
+  <div style={{ fontSize: '12px', fontWeight: 500, color: '#1A1A1A', marginBottom: '8px' }}>Breakpoints</div>
+  <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
+    <div style={{ fontSize: '12px', color: '#6B6966' }}>
+      <code>--sys-grid-breakpoint-sm</code> — <strong>768px</strong> — 手機
+    </div>
+    <div style={{ fontSize: '12px', color: '#6B6966' }}>
+      <code>--sys-grid-breakpoint-md</code> — <strong>1024px</strong> — 平板
+    </div>
+    <div style={{ fontSize: '12px', color: '#6B6966' }}>
+      <code>--sys-grid-breakpoint-lg</code> — <strong>1280px</strong> — 桌面
+    </div>
+  </div>
+</div>
+
+---
+
+## Icon Tokens
+
+<p style={{ fontSize: '14px', color: '#6B6966', lineHeight: 1.6, marginBottom: '24px' }}>
+  統一 Outline 風格的圖標系統，線寬 1.5px，三種標準尺寸。
+</p>
+
+<div style={{ display: 'flex', gap: '24px', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap' }}>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{
+      width: '16px',
+      height: '16px',
+      borderRadius: '4px',
+      border: '1.5px solid #6B6966',
+    }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>sm</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>16px</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{
+      width: '20px',
+      height: '20px',
+      borderRadius: '4px',
+      border: '1.5px solid #6B6966',
+    }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>md</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>20px</span>
+  </div>
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+    <div style={{
+      width: '24px',
+      height: '24px',
+      borderRadius: '4px',
+      border: '1.5px solid #6B6966',
+    }}></div>
+    <code style={{ fontSize: '11px', color: '#6B6966' }}>lg</code>
+    <span style={{ fontSize: '10px', color: '#9C9893' }}>24px</span>
+  </div>
+</div>
+
+<div style={{
+  background: '#F7F5F2',
+  borderRadius: '8px',
+  padding: '16px 20px',
+}}>
+  <div style={{ fontSize: '12px', fontWeight: 500, color: '#1A1A1A', marginBottom: '8px' }}>Style Guide</div>
+  <div style={{ fontSize: '12px', color: '#6B6966', lineHeight: 1.8 }}>
+    <code>--sys-icon-stroke</code> — 1.5px 統一線寬
+  </div>
+  <div style={{ fontSize: '12px', color: '#6B6966', lineHeight: 1.8 }}>
+    <code>--sys-icon-color-primary</code> — 主導航圖標色（#1A1A1A）
+  </div>
+  <div style={{ fontSize: '12px', color: '#6B6966', lineHeight: 1.8 }}>
+    <code>--sys-icon-color-secondary</code> — 次要操作圖標色（#6B6966）
+  </div>
+  <div style={{ fontSize: '12px', color: '#6B6966', lineHeight: 1.8 }}>
+    <code>--sys-icon-color-disabled</code> — 禁用圖標色（#B8B5B0）
+  </div>
+</div>

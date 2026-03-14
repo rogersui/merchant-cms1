@@ -1,0 +1,364 @@
+import { Meta, Typeset } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Typography" />
+
+<div style={{
+  background: 'linear-gradient(135deg, #FAF8F5 0%, #F7F5F2 100%)',
+  borderRadius: '16px',
+  padding: '48px',
+  marginBottom: '40px',
+  border: '1px solid #EDEBE8',
+  position: 'relative',
+  overflow: 'hidden',
+}}>
+  <div style={{
+    position: 'absolute',
+    right: '48px',
+    top: '50%',
+    transform: 'translateY(-50%)',
+    fontSize: '120px',
+    fontWeight: 700,
+    color: '#EDEBE8',
+    fontFamily: "'Inter', sans-serif",
+    lineHeight: 1,
+    userSelect: 'none',
+    opacity: 0.5,
+  }}>
+    Aa
+  </div>
+  <div style={{
+    position: 'relative',
+    zIndex: 1,
+  }}>
+    <div style={{
+      display: 'inline-block',
+      fontSize: '11px',
+      fontWeight: 600,
+      textTransform: 'uppercase',
+      letterSpacing: '2px',
+      color: '#F97316',
+      background: '#FFF5F0',
+      padding: '4px 12px',
+      borderRadius: '9999px',
+      marginBottom: '16px',
+      border: '1px solid #FFEDD5',
+    }}>
+      Design System
+    </div>
+    <h1 style={{
+      fontFamily: "'Inter', sans-serif",
+      fontSize: '30px',
+      fontWeight: 700,
+      color: '#1A1A1A',
+      margin: '0 0 12px 0',
+      lineHeight: 1.2,
+    }}>
+      Typography
+    </h1>
+    <p style={{
+      fontFamily: "'Inter', sans-serif",
+      fontSize: '15px',
+      color: '#6B6966',
+      margin: 0,
+      lineHeight: 1.6,
+      maxWidth: '560px',
+    }}>
+      統一使用 Inter 字體家族，搭配 7 級 Typescale，從統計大數字到輔助說明文字，建構清晰的資訊層級。
+    </p>
+  </div>
+</div>
+
+---
+
+## Font Family
+
+<div style={{
+  background: '#FFFFFF',
+  border: '1px solid #EDEBE8',
+  borderRadius: '12px',
+  padding: '32px',
+  marginBottom: '40px',
+}}>
+  <div style={{ display: 'flex', alignItems: 'baseline', gap: '16px', marginBottom: '16px' }}>
+    <span style={{
+      fontFamily: "'Inter', sans-serif",
+      fontSize: '48px',
+      fontWeight: 700,
+      color: '#1A1A1A',
+      lineHeight: 1,
+    }}>
+      Inter
+    </span>
+    <span style={{
+      fontSize: '12px',
+      fontWeight: 500,
+      color: '#9C9893',
+      background: '#F7F5F2',
+      padding: '4px 10px',
+      borderRadius: '9999px',
+    }}>
+      --ref-font-family-primary
+    </span>
+  </div>
+  <p style={{
+    fontFamily: "'Inter', sans-serif",
+    fontSize: '18px',
+    fontWeight: 400,
+    color: '#6B6966',
+    margin: '0 0 20px 0',
+    lineHeight: 1.6,
+  }}>
+    ABCDEFGHIJKLMNOPQRSTUVWXYZ
+  </p>
+  <p style={{
+    fontFamily: "'Inter', sans-serif",
+    fontSize: '18px',
+    fontWeight: 400,
+    color: '#6B6966',
+    margin: '0 0 20px 0',
+    lineHeight: 1.6,
+  }}>
+    abcdefghijklmnopqrstuvwxyz
+  </p>
+  <p style={{
+    fontFamily: "'Inter', sans-serif",
+    fontSize: '18px',
+    fontWeight: 400,
+    color: '#6B6966',
+    margin: 0,
+    lineHeight: 1.6,
+  }}>
+    0123456789 !@#$%^&*()
+  </p>
+</div>
+
+---
+
+## Typescale
+
+<div style={{
+  display: 'flex',
+  gap: '8px',
+  marginBottom: '32px',
+  flexWrap: 'wrap',
+}}>
+  <span style={{ fontSize: '12px', fontWeight: 500, color: '#6B6966', background: '#F7F5F2', padding: '6px 14px', borderRadius: '9999px', border: '1px solid #EDEBE8' }}>
+    7 Levels
+  </span>
+  <span style={{ fontSize: '12px', fontWeight: 500, color: '#6B6966', background: '#F7F5F2', padding: '6px 14px', borderRadius: '9999px', border: '1px solid #EDEBE8' }}>
+    4px Grid
+  </span>
+  <span style={{ fontSize: '12px', fontWeight: 500, color: '#6B6966', background: '#F7F5F2', padding: '6px 14px', borderRadius: '9999px', border: '1px solid #EDEBE8' }}>
+    Inter Only
+  </span>
+</div>
+
+### Display
+
+<p style={{ fontSize: '12px', color: '#9C9893', marginBottom: '8px' }}>
+  <code>--sys-typescale-display</code> — 30px / Bold / 1.2 — 統計大數字、KPI
+</p>
+
+<Typeset
+  fontFamily="Inter, sans-serif"
+  fontSizes={[30]}
+  fontWeight={700}
+  sampleText="$12,580"
+/>
+
+---
+
+### Headline Large
+
+<p style={{ fontSize: '12px', color: '#9C9893', marginBottom: '8px' }}>
+  <code>--sys-typescale-headline-lg</code> — 23px / Semibold / 1.3 — 頁面主標題
+</p>
+
+<Typeset
+  fontFamily="Inter, sans-serif"
+  fontSizes={[23]}
+  fontWeight={600}
+  sampleText="訂單管理"
+/>
+
+---
+
+### Headline Medium
+
+<p style={{ fontSize: '12px', color: '#9C9893', marginBottom: '8px' }}>
+  <code>--sys-typescale-headline-md</code> — 18px / Semibold / 1.4 — 區塊標題、卡片標題
+</p>
+
+<Typeset
+  fontFamily="Inter, sans-serif"
+  fontSizes={[18]}
+  fontWeight={600}
+  sampleText="今日營收摘要"
+/>
+
+---
+
+### Title
+
+<p style={{ fontSize: '12px', color: '#9C9893', marginBottom: '8px' }}>
+  <code>--sys-typescale-title</code> — 15px / Medium / 1.5 — 卡片標題、欄位名稱
+</p>
+
+<Typeset
+  fontFamily="Inter, sans-serif"
+  fontSizes={[15]}
+  fontWeight={500}
+  sampleText="營業時間設定"
+/>
+
+---
+
+### Body
+
+<p style={{ fontSize: '12px', color: '#9C9893', marginBottom: '8px' }}>
+  <code>--sys-typescale-body</code> — 14px / Regular / 1.6 — 正文、表格內容、按鈕文字
+</p>
+
+<Typeset
+  fontFamily="Inter, sans-serif"
+  fontSizes={[14]}
+  fontWeight={400}
+  sampleText="顧客透過前台網站送出訂單後，系統將自動通知店家進行確認。"
+/>
+
+---
+
+### Label
+
+<p style={{ fontSize: '12px', color: '#9C9893', marginBottom: '8px' }}>
+  <code>--sys-typescale-label</code> — 12px / Medium / 1.5 — 分類標籤、表頭、Badge
+</p>
+
+<Typeset
+  fontFamily="Inter, sans-serif"
+  fontSizes={[12]}
+  fontWeight={500}
+  sampleText="IN STOCK · PREPARING · CONFIRMED"
+/>
+
+---
+
+### Caption
+
+<p style={{ fontSize: '12px', color: '#9C9893', marginBottom: '8px' }}>
+  <code>--sys-typescale-caption</code> — 11px / Regular / 1.5 — 時間戳記、輔助提示
+</p>
+
+<Typeset
+  fontFamily="Inter, sans-serif"
+  fontSizes={[11]}
+  fontWeight={400}
+  sampleText="更新於 2 分鐘前 · 最後登入 2026/03/13"
+/>
+
+---
+
+## Font Weights
+
+<div style={{
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+  gap: '16px',
+  marginBottom: '32px',
+}}>
+  <div style={{
+    background: '#FFFFFF',
+    border: '1px solid #EDEBE8',
+    borderRadius: '12px',
+    padding: '24px',
+  }}>
+    <div style={{
+      fontFamily: "'Inter', sans-serif",
+      fontSize: '32px',
+      fontWeight: 400,
+      color: '#1A1A1A',
+      marginBottom: '12px',
+    }}>
+      Regular
+    </div>
+    <div style={{ fontSize: '12px', color: '#9C9893' }}>
+      <code>--ref-font-weight-regular</code>
+    </div>
+    <div style={{ fontSize: '12px', color: '#B8B5B0', marginTop: '4px' }}>400 — Body, Caption</div>
+  </div>
+  <div style={{
+    background: '#FFFFFF',
+    border: '1px solid #EDEBE8',
+    borderRadius: '12px',
+    padding: '24px',
+  }}>
+    <div style={{
+      fontFamily: "'Inter', sans-serif",
+      fontSize: '32px',
+      fontWeight: 500,
+      color: '#1A1A1A',
+      marginBottom: '12px',
+    }}>
+      Medium
+    </div>
+    <div style={{ fontSize: '12px', color: '#9C9893' }}>
+      <code>--ref-font-weight-medium</code>
+    </div>
+    <div style={{ fontSize: '12px', color: '#B8B5B0', marginTop: '4px' }}>500 — Title, Label, Button</div>
+  </div>
+  <div style={{
+    background: '#FFFFFF',
+    border: '1px solid #EDEBE8',
+    borderRadius: '12px',
+    padding: '24px',
+  }}>
+    <div style={{
+      fontFamily: "'Inter', sans-serif",
+      fontSize: '32px',
+      fontWeight: 600,
+      color: '#1A1A1A',
+      marginBottom: '12px',
+    }}>
+      Semibold
+    </div>
+    <div style={{ fontSize: '12px', color: '#9C9893' }}>
+      <code>--ref-font-weight-semibold</code>
+    </div>
+    <div style={{ fontSize: '12px', color: '#B8B5B0', marginTop: '4px' }}>600 — Headline</div>
+  </div>
+  <div style={{
+    background: '#FFFFFF',
+    border: '1px solid #EDEBE8',
+    borderRadius: '12px',
+    padding: '24px',
+  }}>
+    <div style={{
+      fontFamily: "'Inter', sans-serif",
+      fontSize: '32px',
+      fontWeight: 700,
+      color: '#1A1A1A',
+      marginBottom: '12px',
+    }}>
+      Bold
+    </div>
+    <div style={{ fontSize: '12px', color: '#9C9893' }}>
+      <code>--ref-font-weight-bold</code>
+    </div>
+    <div style={{ fontSize: '12px', color: '#B8B5B0', marginTop: '4px' }}>700 — Display</div>
+  </div>
+</div>
+
+---
+
+## All Font Sizes
+
+<p style={{ fontSize: '12px', color: '#9C9893', marginBottom: '16px' }}>
+  Reference Token 層的所有原始字級值，以 px 為單位。
+</p>
+
+<Typeset
+  fontFamily="Inter, sans-serif"
+  fontSizes={[11, 12, 14, 15, 16, 18, 20, 23, 28, 30]}
+  fontWeight={400}
+  sampleText="Merchant CMS 餐飲後台"
+/>

@@ -1,0 +1,411 @@
+import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Colors" />
+
+<div style={{
+  background: 'linear-gradient(135deg, #FAF8F5 0%, #FFF5F0 50%, #F7F5F2 100%)',
+  borderRadius: '16px',
+  padding: '48px',
+  marginBottom: '40px',
+  border: '1px solid #EDEBE8',
+}}>
+  <div style={{
+    display: 'inline-block',
+    fontSize: '11px',
+    fontWeight: 600,
+    textTransform: 'uppercase',
+    letterSpacing: '2px',
+    color: '#F97316',
+    background: '#FFF5F0',
+    padding: '4px 12px',
+    borderRadius: '9999px',
+    marginBottom: '16px',
+    border: '1px solid #FFEDD5',
+  }}>
+    Design System
+  </div>
+  <h1 style={{
+    fontFamily: "'Inter', sans-serif",
+    fontSize: '30px',
+    fontWeight: 700,
+    color: '#1A1A1A',
+    margin: '0 0 12px 0',
+    lineHeight: 1.2,
+  }}>
+    Color System
+  </h1>
+  <p style={{
+    fontFamily: "'Inter', sans-serif",
+    fontSize: '15px',
+    color: '#6B6966',
+    margin: 0,
+    lineHeight: 1.6,
+    maxWidth: '640px',
+  }}>
+    Merchant CMS 的色彩系統採用 Material Design 3 三層 Token 繼承架構。以溫暖中性色為主基調（佔 85%），搭配深色主操作色（10%）與語義色彩（5%），打造舒適且專業的後台體驗。
+  </p>
+</div>
+
+<div style={{
+  display: 'flex',
+  gap: '8px',
+  marginBottom: '32px',
+  flexWrap: 'wrap',
+}}>
+  <span style={{ fontSize: '12px', fontWeight: 500, color: '#6B6966', background: '#F7F5F2', padding: '6px 14px', borderRadius: '9999px', border: '1px solid #EDEBE8' }}>
+    85% 中性色
+  </span>
+  <span style={{ fontSize: '12px', fontWeight: 500, color: '#6B6966', background: '#F7F5F2', padding: '6px 14px', borderRadius: '9999px', border: '1px solid #EDEBE8' }}>
+    10% 主色調
+  </span>
+  <span style={{ fontSize: '12px', fontWeight: 500, color: '#6B6966', background: '#F7F5F2', padding: '6px 14px', borderRadius: '9999px', border: '1px solid #EDEBE8' }}>
+    5% 語義色
+  </span>
+</div>
+
+---
+
+## Surface & Background
+
+<p style={{ fontSize: '14px', color: '#6B6966', lineHeight: 1.6, marginBottom: '24px' }}>
+  構成介面底層的背景色系。使用溫暖中性灰色調營造舒適閱讀感，層級由淺至深區分內容結構。
+</p>
+
+<ColorPalette>
+  <ColorItem
+    title="--sys-color-surface"
+    subtitle="主頁面背景"
+    colors={{ '#FFFFFF': '#FFFFFF' }}
+  />
+  <ColorItem
+    title="--sys-color-surface-dim"
+    subtitle="側邊欄背景 — 極淺暖米色"
+    colors={{ '#FAF8F5': '#FAF8F5' }}
+  />
+  <ColorItem
+    title="--sys-color-surface-container"
+    subtitle="表頭 / 容器底色"
+    colors={{ '#F7F5F2': '#F7F5F2' }}
+  />
+  <ColorItem
+    title="--sys-color-surface-container-high"
+    subtitle="更深的容器底色"
+    colors={{ '#F0EDE8': '#F0EDE8' }}
+  />
+  <ColorItem
+    title="--sys-color-surface-highlight"
+    subtitle="選中行 / Hover 高亮（暖橙調）"
+    colors={{ '#FFF5F0': '#FFF5F0' }}
+  />
+  <ColorItem
+    title="--sys-color-surface-selected"
+    subtitle="側邊欄選中項目背景"
+    colors={{ '#F0EDE8': '#F0EDE8' }}
+  />
+</ColorPalette>
+
+---
+
+## Text Colors
+
+<p style={{ fontSize: '14px', color: '#6B6966', lineHeight: 1.6, marginBottom: '24px' }}>
+  中性暖灰色系延伸，從主要文字到禁用狀態逐級降低對比度，確保視覺層次清晰。
+</p>
+
+<ColorPalette>
+  <ColorItem
+    title="--sys-color-on-surface"
+    subtitle="主要文字 — 標題與核心內容"
+    colors={{ 'Primary': '#1A1A1A' }}
+  />
+  <ColorItem
+    title="--sys-color-on-surface-variant"
+    subtitle="次要文字 — 描述文字、次要欄位"
+    colors={{ 'Secondary': '#6B6966' }}
+  />
+  <ColorItem
+    title="--sys-color-on-surface-subtle"
+    subtitle="輔助文字 — 時間戳記、分類標籤"
+    colors={{ 'Tertiary': '#9C9893' }}
+  />
+  <ColorItem
+    title="--sys-color-on-surface-disabled"
+    subtitle="禁用文字 / Placeholder"
+    colors={{ 'Disabled': '#B8B5B0' }}
+  />
+</ColorPalette>
+
+---
+
+## Primary & Outline
+
+<p style={{ fontSize: '14px', color: '#6B6966', lineHeight: 1.6, marginBottom: '24px' }}>
+  主操作色使用橘色（Orange #F97316），通用於 Primary Button、Checkbox、裝飾圖表等，在淺色介面中提供鮮明且溫暖的視覺焦點。
+</p>
+
+<ColorPalette>
+  <ColorItem
+    title="--sys-color-primary"
+    subtitle="主操作色 — Button、Checkbox、圖表裝飾"
+    colors={{ 'Primary': '#F97316' }}
+  />
+  <ColorItem
+    title="--sys-color-on-primary"
+    subtitle="主色調上的文字（白色）"
+    colors={{ 'On Primary': '#FFFFFF' }}
+  />
+  <ColorItem
+    title="--sys-color-primary-hover"
+    subtitle="主色調 Hover 狀態（深橘色）"
+    colors={{ 'Hover': '#EA580C' }}
+  />
+  <ColorItem
+    title="--sys-color-outline"
+    subtitle="分隔線、表格線"
+    colors={{ 'Outline': '#EDEBE8' }}
+  />
+  <ColorItem
+    title="--sys-color-outline-variant"
+    subtitle="次要按鈕邊框"
+    colors={{ 'Outline Variant': '#D6D3CE' }}
+  />
+</ColorPalette>
+
+---
+
+## Semantic Status Colors
+
+<p style={{ fontSize: '14px', color: '#6B6966', lineHeight: 1.6, marginBottom: '24px' }}>
+  語義色彩用於傳達操作狀態，每組包含填充色與淺底 Container 色，適用於 Badge、Alert 等元件。
+</p>
+
+<ColorPalette>
+  <ColorItem
+    title="Success"
+    subtitle="正常 / 成功 — In Stock, Active, Present"
+    colors={{
+      '--sys-color-success': '#22C55E',
+      '--sys-color-success-container': '#F0FDF4',
+    }}
+  />
+  <ColorItem
+    title="Warning"
+    subtitle="警告 / 需注意 — Restock, Pending, Absent"
+    colors={{
+      '--sys-color-warning': '#F59E0B',
+      '--sys-color-warning-container': '#FFFBEB',
+    }}
+  />
+  <ColorItem
+    title="Error"
+    subtitle="錯誤 / 危險 — Out of Stock, Error, On Leave"
+    colors={{
+      '--sys-color-error': '#EF4444',
+      '--sys-color-error-container': '#FEF2F2',
+    }}
+  />
+  <ColorItem
+    title="Info"
+    subtitle="資訊 / 中性 — 連結、進行中"
+    colors={{
+      '--sys-color-info': '#3B82F6',
+      '--sys-color-info-container': '#EFF6FF',
+    }}
+  />
+</ColorPalette>
+
+---
+
+## Workspace Identity
+
+<p style={{ fontSize: '14px', color: '#6B6966', lineHeight: 1.6, marginBottom: '24px' }}>
+  側邊欄彩色圓點專用色，為唯一允許的非中性彩色元素，僅用於工作區識別。
+</p>
+
+<ColorPalette>
+  <ColorItem
+    title="Workspace A"
+    subtitle="橘色識別圓點"
+    colors={{ 'Orange': '#F97316' }}
+  />
+  <ColorItem
+    title="Workspace B"
+    subtitle="紫色識別圓點"
+    colors={{ 'Violet': '#8B5CF6' }}
+  />
+  <ColorItem
+    title="Workspace C"
+    subtitle="青色識別圓點"
+    colors={{ 'Cyan': '#06B6D4' }}
+  />
+</ColorPalette>
+
+---
+
+## Reference Palette — Neutral
+
+<p style={{ fontSize: '14px', color: '#6B6966', lineHeight: 1.6, marginBottom: '24px' }}>
+  暖灰中性色完整色階，作為 Token 繼承架構的最底層原始值。
+</p>
+
+<ColorPalette>
+  <ColorItem
+    title="ref.color.neutral"
+    subtitle="完整暖灰色階 (10–95)"
+    colors={{
+      'White': '#FFFFFF',
+      '10': '#FAF8F5',
+      '15': '#F7F5F2',
+      '20': '#F0EDE8',
+      '25': '#EDEBE8',
+      '30': '#E5E2DD',
+      '40': '#D6D3CE',
+      '50': '#B8B5B0',
+      '60': '#9C9893',
+      '70': '#7D7974',
+      '80': '#6B6966',
+      '90': '#333333',
+      '95': '#1A1A1A',
+    }}
+  />
+</ColorPalette>
+
+## Reference Palette — Orange
+
+<ColorPalette>
+  <ColorItem
+    title="ref.color.orange"
+    subtitle="暖橙色階 (10–90) — 品牌高亮 & 工作區識別"
+    colors={{
+      '10': '#FFF5F0',
+      '20': '#FFEDD5',
+      '30': '#FED7AA',
+      '40': '#FDBA74',
+      '50': '#FB923C',
+      '60': '#F97316',
+      '70': '#EA580C',
+      '80': '#C2410C',
+      '90': '#9A3412',
+    }}
+  />
+</ColorPalette>
+
+## Reference Palette — Green
+
+<ColorPalette>
+  <ColorItem
+    title="ref.color.green"
+    subtitle="綠色色階 (10–90) — 成功 / 正常狀態"
+    colors={{
+      '10': '#F0FDF4',
+      '20': '#DCFCE7',
+      '30': '#BBF7D0',
+      '40': '#86EFAC',
+      '50': '#4ADE80',
+      '60': '#22C55E',
+      '70': '#16A34A',
+      '80': '#15803D',
+      '90': '#166534',
+    }}
+  />
+</ColorPalette>
+
+## Reference Palette — Amber
+
+<ColorPalette>
+  <ColorItem
+    title="ref.color.amber"
+    subtitle="琥珀色階 (10–90) — 警告 / 中間狀態"
+    colors={{
+      '10': '#FFFBEB',
+      '20': '#FEF3C7',
+      '30': '#FDE68A',
+      '40': '#FCD34D',
+      '50': '#FBBF24',
+      '60': '#F59E0B',
+      '70': '#D97706',
+      '80': '#B45309',
+      '90': '#92400E',
+    }}
+  />
+</ColorPalette>
+
+## Reference Palette — Red
+
+<ColorPalette>
+  <ColorItem
+    title="ref.color.red"
+    subtitle="紅色色階 (10–90) — 錯誤 / 危險狀態"
+    colors={{
+      '10': '#FEF2F2',
+      '20': '#FEE2E2',
+      '30': '#FECACA',
+      '40': '#FCA5A5',
+      '50': '#F87171',
+      '60': '#EF4444',
+      '70': '#DC2626',
+      '80': '#B91C1C',
+      '90': '#991B1B',
+    }}
+  />
+</ColorPalette>
+
+## Reference Palette — Blue
+
+<ColorPalette>
+  <ColorItem
+    title="ref.color.blue"
+    subtitle="藍色色階 (10–90) — 資訊 / 連結"
+    colors={{
+      '10': '#EFF6FF',
+      '20': '#DBEAFE',
+      '30': '#BFDBFE',
+      '40': '#93C5FD',
+      '50': '#60A5FA',
+      '60': '#3B82F6',
+      '70': '#2563EB',
+      '80': '#1D4ED8',
+      '90': '#1E3A8A',
+    }}
+  />
+</ColorPalette>
+
+## Reference Palette — Violet
+
+<ColorPalette>
+  <ColorItem
+    title="ref.color.violet"
+    subtitle="紫色色階 (10–90) — 工作區識別"
+    colors={{
+      '10': '#F5F3FF',
+      '20': '#EDE9FE',
+      '30': '#DDD6FE',
+      '40': '#C4B5FD',
+      '50': '#A78BFA',
+      '60': '#8B5CF6',
+      '70': '#7C3AED',
+      '80': '#6D28D9',
+      '90': '#5B21B6',
+    }}
+  />
+</ColorPalette>
+
+## Reference Palette — Cyan
+
+<ColorPalette>
+  <ColorItem
+    title="ref.color.cyan"
+    subtitle="青色色階 (10–90) — 工作區識別"
+    colors={{
+      '10': '#ECFEFF',
+      '20': '#CFFAFE',
+      '30': '#A5F3FC',
+      '40': '#67E8F9',
+      '50': '#22D3EE',
+      '60': '#06B6D4',
+      '70': '#0891B2',
+      '80': '#0E7490',
+      '90': '#155E75',
+    }}
+  />
+</ColorPalette>

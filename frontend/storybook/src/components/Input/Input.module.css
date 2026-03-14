@@ -1,0 +1,145 @@
+/* ── Wrapper ── */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sys-spacing-xs);
+  font-family: var(--ref-font-family-primary);
+  width: 100%;
+}
+
+/* ── Label ── */
+
+.label {
+  font-size: var(--sys-typescale-label-size);
+  font-weight: var(--sys-typescale-label-weight);
+  line-height: var(--sys-typescale-label-line-height);
+  color: var(--sys-color-on-surface);
+}
+
+/* ── Input Container ── */
+
+.inputContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Input ── */
+
+.input {
+  width: 100%;
+  height: var(--comp-input-height);
+  padding: var(--comp-input-py) var(--comp-input-px);
+  background: var(--comp-input-bg);
+  border: var(--comp-input-border-width) solid var(--comp-input-border);
+  border-radius: var(--comp-input-shape);
+  font-family: inherit;
+  font-size: var(--comp-input-font-size);
+  color: var(--comp-input-text);
+  outline: none;
+  transition:
+    border-color var(--sys-motion-duration-fast) var(--sys-motion-easing-standard),
+    box-shadow var(--sys-motion-duration-fast) var(--sys-motion-easing-standard);
+}
+
+.input::placeholder {
+  color: var(--comp-input-placeholder);
+}
+
+/* ── Hover ── */
+
+.input:hover:not(:disabled):not(:focus) {
+  border-color: var(--comp-input-border-hover);
+}
+
+/* ── Focus ── */
+
+.input:focus {
+  border-color: var(--comp-input-border-focus);
+  border-width: var(--comp-input-border-width-focus);
+  padding: calc(var(--comp-input-py) - 1px) calc(var(--comp-input-px) - 1px);
+}
+
+/* ── Error State ── */
+
+.error .input {
+  border-color: var(--comp-input-border-error);
+}
+
+.error .input:focus {
+  border-color: var(--comp-input-border-error);
+}
+
+.error .label {
+  color: var(--sys-color-error);
+}
+
+/* ── Disabled ── */
+
+.disabled .input {
+  background: var(--sys-color-surface-container);
+  color: var(--sys-color-on-surface-disabled);
+  cursor: not-allowed;
+  opacity: var(--sys-state-disabled-opacity);
+}
+
+.disabled .label {
+  color: var(--sys-color-on-surface-disabled);
+}
+
+/* ── Icons ── */
+
+.iconLeft,
+.iconRight {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--comp-input-icon-size);
+  height: var(--comp-input-icon-size);
+  color: var(--comp-input-icon-color);
+  pointer-events: none;
+}
+
+.iconLeft {
+  left: var(--comp-input-px);
+}
+
+.iconRight {
+  right: var(--comp-input-px);
+}
+
+.inputContainer:has(.iconLeft) .input {
+  padding-left: calc(var(--comp-input-px) + var(--comp-input-icon-size) + var(--sys-spacing-xs));
+}
+
+.inputContainer:has(.iconRight) .input {
+  padding-right: calc(var(--comp-input-px) + var(--comp-input-icon-size) + var(--sys-spacing-xs));
+}
+
+/* ── Sizes ── */
+
+.small .input {
+  height: var(--ref-sizing-sm);
+  font-size: var(--sys-typescale-label-size);
+}
+
+.large .input {
+  height: var(--ref-sizing-lg);
+  font-size: var(--sys-typescale-title-size);
+}
+
+/* ── Helper / Error Text ── */
+
+.helperText {
+  font-size: var(--sys-typescale-caption-size);
+  line-height: var(--sys-typescale-caption-line-height);
+  color: var(--sys-color-on-surface-subtle);
+}
+
+.errorText {
+  font-size: var(--sys-typescale-caption-size);
+  line-height: var(--sys-typescale-caption-line-height);
+  color: var(--sys-color-error);
+}

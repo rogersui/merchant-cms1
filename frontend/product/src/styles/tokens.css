@@ -1,0 +1,567 @@
+/*
+ * ══════════════════════════════════════════════════════════
+ *  Merchant CMS — Design Tokens (CSS Custom Properties)
+ *  Source: design-system/design-tokens.md
+ *  Architecture: Google Material Design 3 — 三層繼承
+ * ══════════════════════════════════════════════════════════
+ */
+
+:root {
+
+  /* ┌─────────────────────────────────────────────────────┐
+     │  REFERENCE TOKENS (--ref-*)                         │
+     │  原始設計值，不帶語義。修改此層會連動所有引用。          │
+     └─────────────────────────────────────────────────────┘ */
+
+  /* ── Color: Neutral (暖灰中性色階) ── */
+  --ref-color-white: #FFFFFF;
+  --ref-color-black: #1A1A1A;
+  --ref-color-neutral-10: #FAF8F5;
+  --ref-color-neutral-15: #F7F5F2;
+  --ref-color-neutral-20: #F0EDE8;
+  --ref-color-neutral-25: #EDEBE8;
+  --ref-color-neutral-30: #E5E2DD;
+  --ref-color-neutral-40: #D6D3CE;
+  --ref-color-neutral-50: #B8B5B0;
+  --ref-color-neutral-60: #9C9893;
+  --ref-color-neutral-70: #7D7974;
+  --ref-color-neutral-80: #6B6966;
+  --ref-color-neutral-90: #333333;
+  --ref-color-neutral-95: #1A1A1A;
+
+  /* ── Color: Orange (暖橙 — 品牌高亮) ── */
+  --ref-color-orange-10: #FFF5F0;
+  --ref-color-orange-20: #FFEDD5;
+  --ref-color-orange-30: #FED7AA;
+  --ref-color-orange-40: #FDBA74;
+  --ref-color-orange-50: #FB923C;
+  --ref-color-orange-60: #F97316;
+  --ref-color-orange-70: #EA580C;
+  --ref-color-orange-80: #C2410C;
+  --ref-color-orange-90: #9A3412;
+
+  /* ── Color: Green (成功/正常) ── */
+  --ref-color-green-10: #F0FDF4;
+  --ref-color-green-20: #DCFCE7;
+  --ref-color-green-30: #BBF7D0;
+  --ref-color-green-40: #86EFAC;
+  --ref-color-green-50: #4ADE80;
+  --ref-color-green-60: #22C55E;
+  --ref-color-green-70: #16A34A;
+  --ref-color-green-80: #15803D;
+  --ref-color-green-90: #166534;
+
+  /* ── Color: Amber (警告/中間狀態) ── */
+  --ref-color-amber-10: #FFFBEB;
+  --ref-color-amber-20: #FEF3C7;
+  --ref-color-amber-30: #FDE68A;
+  --ref-color-amber-40: #FCD34D;
+  --ref-color-amber-50: #FBBF24;
+  --ref-color-amber-60: #F59E0B;
+  --ref-color-amber-70: #D97706;
+  --ref-color-amber-80: #B45309;
+  --ref-color-amber-90: #92400E;
+
+  /* ── Color: Red (錯誤/危險) ── */
+  --ref-color-red-10: #FEF2F2;
+  --ref-color-red-20: #FEE2E2;
+  --ref-color-red-30: #FECACA;
+  --ref-color-red-40: #FCA5A5;
+  --ref-color-red-50: #F87171;
+  --ref-color-red-60: #EF4444;
+  --ref-color-red-70: #DC2626;
+  --ref-color-red-80: #B91C1C;
+  --ref-color-red-90: #991B1B;
+
+  /* ── Color: Blue (資訊/連結) ── */
+  --ref-color-blue-10: #EFF6FF;
+  --ref-color-blue-20: #DBEAFE;
+  --ref-color-blue-30: #BFDBFE;
+  --ref-color-blue-40: #93C5FD;
+  --ref-color-blue-50: #60A5FA;
+  --ref-color-blue-60: #3B82F6;
+  --ref-color-blue-70: #2563EB;
+  --ref-color-blue-80: #1D4ED8;
+  --ref-color-blue-90: #1E3A8A;
+
+  /* ── Color: Violet (工作區識別) ── */
+  --ref-color-violet-10: #F5F3FF;
+  --ref-color-violet-20: #EDE9FE;
+  --ref-color-violet-30: #DDD6FE;
+  --ref-color-violet-40: #C4B5FD;
+  --ref-color-violet-50: #A78BFA;
+  --ref-color-violet-60: #8B5CF6;
+  --ref-color-violet-70: #7C3AED;
+  --ref-color-violet-80: #6D28D9;
+  --ref-color-violet-90: #5B21B6;
+
+  /* ── Color: Cyan (工作區識別) ── */
+  --ref-color-cyan-10: #ECFEFF;
+  --ref-color-cyan-20: #CFFAFE;
+  --ref-color-cyan-30: #A5F3FC;
+  --ref-color-cyan-40: #67E8F9;
+  --ref-color-cyan-50: #22D3EE;
+  --ref-color-cyan-60: #06B6D4;
+  --ref-color-cyan-70: #0891B2;
+  --ref-color-cyan-80: #0E7490;
+  --ref-color-cyan-90: #155E75;
+
+  /* ── Font ── */
+  --ref-font-family-primary: 'Inter', sans-serif;
+  --ref-font-weight-regular: 400;
+  --ref-font-weight-medium: 500;
+  --ref-font-weight-semibold: 600;
+  --ref-font-weight-bold: 700;
+
+  /* ── Font Size ── */
+  --ref-font-size-11: 11px;
+  --ref-font-size-12: 12px;
+  --ref-font-size-14: 14px;
+  --ref-font-size-15: 15px;
+  --ref-font-size-16: 16px;
+  --ref-font-size-18: 18px;
+  --ref-font-size-20: 20px;
+  --ref-font-size-23: 23px;
+  --ref-font-size-28: 28px;
+  --ref-font-size-30: 30px;
+
+  /* ── Line Height ── */
+  --ref-line-height-tight: 1.2;
+  --ref-line-height-snug: 1.3;
+  --ref-line-height-normal: 1.4;
+  --ref-line-height-relaxed: 1.5;
+  --ref-line-height-loose: 1.6;
+
+  /* ── Spacing (4px grid) ── */
+  --ref-spacing-0: 0px;
+  --ref-spacing-1: 4px;
+  --ref-spacing-2: 8px;
+  --ref-spacing-3: 12px;
+  --ref-spacing-4: 16px;
+  --ref-spacing-5: 20px;
+  --ref-spacing-6: 24px;
+  --ref-spacing-8: 32px;
+  --ref-spacing-10: 40px;
+  --ref-spacing-12: 48px;
+  --ref-spacing-16: 64px;
+
+  /* ── Sizing ── */
+  --ref-sizing-xs: 24px;
+  --ref-sizing-sm: 32px;
+  --ref-sizing-md: 40px;
+  --ref-sizing-lg: 48px;
+  --ref-sizing-xl: 56px;
+
+  /* ── Radius ── */
+  --ref-radius-none: 0px;
+  --ref-radius-xs: 4px;
+  --ref-radius-md: 8px;
+  --ref-radius-lg: 12px;
+  --ref-radius-xl: 16px;
+  --ref-radius-full: 9999px;
+
+  /* ── Border Width ── */
+  --ref-border-width-none: 0px;
+  --ref-border-width-thin: 1px;
+  --ref-border-width-medium: 2px;
+
+  /* ── Opacity ── */
+  --ref-opacity-hover: 0.08;
+  --ref-opacity-focus: 0.12;
+  --ref-opacity-pressed: 0.16;
+  --ref-opacity-disabled: 0.38;
+  --ref-opacity-overlay: 0.4;
+
+  /* ── Elevation ── */
+  --ref-elevation-0: none;
+  --ref-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --ref-elevation-2: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --ref-elevation-3: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --ref-elevation-4: 0 10px 15px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.03);
+
+  /* ── Duration ── */
+  --ref-duration-instant: 0ms;
+  --ref-duration-fast: 150ms;
+  --ref-duration-normal: 250ms;
+  --ref-duration-slow: 400ms;
+
+  /* ── Easing ── */
+  --ref-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ref-easing-decelerate: cubic-bezier(0.0, 0, 0.2, 1);
+  --ref-easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ── Icon ── */
+  --ref-icon-stroke-width: 1.5px;
+  --ref-icon-size-sm: 16px;
+  --ref-icon-size-md: 24px;
+  --ref-icon-size-lg: 32px;
+  --ref-icon-size-xl: 40px;
+
+
+  /* ┌─────────────────────────────────────────────────────┐
+     │  SYSTEM TOKENS (--sys-*)                            │
+     │  語義層：引用 ref，定義「這個值扮演什麼角色」。         │
+     │  切換主題只需修改此層指向。                            │
+     └─────────────────────────────────────────────────────┘ */
+
+  /* ── Color: Surface & Background ── */
+  --sys-color-surface: var(--ref-color-white);
+  --sys-color-surface-dim: var(--ref-color-neutral-10);
+  --sys-color-surface-container: var(--ref-color-neutral-15);
+  --sys-color-surface-container-high: var(--ref-color-neutral-20);
+  --sys-color-surface-highlight: var(--ref-color-orange-10);
+  --sys-color-surface-selected: var(--ref-color-neutral-20);
+
+  /* ── Color: Text ── */
+  --sys-color-on-surface: var(--ref-color-neutral-95);
+  --sys-color-on-surface-variant: var(--ref-color-neutral-80);
+  --sys-color-on-surface-subtle: var(--ref-color-neutral-60);
+  --sys-color-on-surface-disabled: var(--ref-color-neutral-50);
+
+  /* ── Color: Primary (Orange) ── */
+  --sys-color-primary: var(--ref-color-orange-60);
+  --sys-color-on-primary: var(--ref-color-white);
+  --sys-color-primary-hover: var(--ref-color-orange-70);
+
+  /* ── Color: Outline ── */
+  --sys-color-outline: var(--ref-color-neutral-25);
+  --sys-color-outline-variant: var(--ref-color-neutral-40);
+
+  /* ── Color: Semantic ── */
+  --sys-color-success: var(--ref-color-green-60);
+  --sys-color-success-container: var(--ref-color-green-10);
+  --sys-color-on-success: var(--ref-color-green-80);
+  --sys-color-warning: var(--ref-color-amber-60);
+  --sys-color-warning-container: var(--ref-color-amber-10);
+  --sys-color-on-warning: var(--ref-color-amber-80);
+  --sys-color-error: var(--ref-color-red-60);
+  --sys-color-error-container: var(--ref-color-red-10);
+  --sys-color-on-error: var(--ref-color-red-80);
+  --sys-color-error-hover: var(--ref-color-red-70);
+  --sys-color-info: var(--ref-color-blue-60);
+  --sys-color-info-container: var(--ref-color-blue-10);
+  --sys-color-on-info: var(--ref-color-blue-80);
+
+  /* ── Color: Workspace ── */
+  --sys-color-workspace-a: var(--ref-color-orange-60);
+  --sys-color-workspace-b: var(--ref-color-violet-60);
+  --sys-color-workspace-c: var(--ref-color-cyan-60);
+
+  /* ── Typescale ── */
+  --sys-typescale-display-size: var(--ref-font-size-30);
+  --sys-typescale-display-weight: var(--ref-font-weight-bold);
+  --sys-typescale-display-line-height: var(--ref-line-height-tight);
+
+  --sys-typescale-headline-lg-size: var(--ref-font-size-23);
+  --sys-typescale-headline-lg-weight: var(--ref-font-weight-semibold);
+  --sys-typescale-headline-lg-line-height: var(--ref-line-height-snug);
+
+  --sys-typescale-headline-md-size: var(--ref-font-size-18);
+  --sys-typescale-headline-md-weight: var(--ref-font-weight-semibold);
+  --sys-typescale-headline-md-line-height: var(--ref-line-height-normal);
+
+  --sys-typescale-title-size: var(--ref-font-size-15);
+  --sys-typescale-title-weight: var(--ref-font-weight-medium);
+  --sys-typescale-title-line-height: var(--ref-line-height-relaxed);
+
+  --sys-typescale-body-size: var(--ref-font-size-14);
+  --sys-typescale-body-weight: var(--ref-font-weight-regular);
+  --sys-typescale-body-line-height: var(--ref-line-height-loose);
+
+  --sys-typescale-label-size: var(--ref-font-size-12);
+  --sys-typescale-label-weight: var(--ref-font-weight-medium);
+  --sys-typescale-label-line-height: var(--ref-line-height-relaxed);
+
+  --sys-typescale-caption-size: var(--ref-font-size-11);
+  --sys-typescale-caption-weight: var(--ref-font-weight-regular);
+  --sys-typescale-caption-line-height: var(--ref-line-height-relaxed);
+
+  /* ── Spacing ── */
+  --sys-spacing-xs: var(--ref-spacing-1);
+  --sys-spacing-sm: var(--ref-spacing-2);
+  --sys-spacing-md: var(--ref-spacing-3);
+  --sys-spacing-lg: var(--ref-spacing-4);
+  --sys-spacing-xl: var(--ref-spacing-5);
+  --sys-spacing-2xl: var(--ref-spacing-6);
+  --sys-spacing-3xl: var(--ref-spacing-8);
+  --sys-spacing-4xl: var(--ref-spacing-10);
+  --sys-spacing-5xl: var(--ref-spacing-12);
+
+  /* ── Shape ── */
+  --sys-shape-xs: var(--ref-radius-xs);
+  --sys-shape-md: var(--ref-radius-md);
+  --sys-shape-lg: var(--ref-radius-lg);
+  --sys-shape-xl: var(--ref-radius-xl);
+  --sys-shape-full: var(--ref-radius-full);
+
+  /* ── Elevation ── */
+  --sys-elevation-none: var(--ref-elevation-0);
+  --sys-elevation-low: var(--ref-elevation-1);
+  --sys-elevation-medium: var(--ref-elevation-2);
+  --sys-elevation-high: var(--ref-elevation-3);
+  --sys-elevation-highest: var(--ref-elevation-4);
+
+  /* ── State ── */
+  --sys-state-hover-opacity: var(--ref-opacity-hover);
+  --sys-state-hover-duration: var(--ref-duration-fast);
+  --sys-state-focus-opacity: var(--ref-opacity-focus);
+  --sys-state-focus-outline-width: var(--ref-border-width-medium);
+  --sys-state-focus-outline-offset: var(--ref-spacing-1);
+  --sys-state-pressed-opacity: var(--ref-opacity-pressed);
+  --sys-state-disabled-opacity: var(--ref-opacity-disabled);
+
+  /* ── Motion ── */
+  --sys-motion-duration-fast: var(--ref-duration-fast);
+  --sys-motion-duration-normal: var(--ref-duration-normal);
+  --sys-motion-duration-slow: var(--ref-duration-slow);
+  --sys-motion-easing-standard: var(--ref-easing-standard);
+
+  /* ── Icon ── */
+  --sys-icon-stroke: var(--ref-icon-stroke-width);
+  --sys-icon-size-sm: var(--ref-icon-size-sm);
+  --sys-icon-size-md: var(--ref-icon-size-md);
+  --sys-icon-size-lg: var(--ref-icon-size-lg);
+  --sys-icon-size-xl: var(--ref-icon-size-xl);
+  --sys-icon-color-primary: var(--sys-color-on-surface);
+  --sys-icon-color-secondary: var(--sys-color-on-surface-variant);
+  --sys-icon-color-disabled: var(--sys-color-on-surface-disabled);
+
+  /* ── Grid / Layout ── */
+  --sys-grid-sidebar-width: 252px;
+  --sys-grid-sidebar-width-collapsed: 64px;
+  --sys-grid-content-padding: var(--sys-spacing-2xl);
+  --sys-grid-content-max-width: 1280px;
+  --sys-grid-breakpoint-sm: 768px;
+  --sys-grid-breakpoint-md: 1024px;
+  --sys-grid-breakpoint-lg: 1280px;
+
+
+  /* ┌─────────────────────────────────────────────────────┐
+     │  COMPONENT TOKENS (--comp-*)                        │
+     │  元件層：引用 sys / ref，禁止出現硬編碼數值。          │
+     └─────────────────────────────────────────────────────┘ */
+
+  /* ── Button: Primary ── */
+  --comp-btn-primary-bg: var(--sys-color-primary);
+  --comp-btn-primary-bg-hover: var(--sys-color-primary-hover);
+  --comp-btn-primary-bg-disabled: var(--sys-color-surface-container);
+  --comp-btn-primary-text: var(--sys-color-on-primary);
+  --comp-btn-primary-text-disabled: var(--sys-color-on-surface-disabled);
+  --comp-btn-primary-icon: var(--sys-color-on-primary);
+  --comp-btn-primary-shape: var(--sys-shape-md);
+  --comp-btn-primary-height: var(--ref-sizing-md);
+  --comp-btn-primary-px: var(--sys-spacing-lg);
+  --comp-btn-primary-py: var(--sys-spacing-sm);
+  --comp-btn-primary-gap: var(--sys-spacing-sm);
+  --comp-btn-primary-font-size: var(--sys-typescale-body-size);
+  --comp-btn-primary-font-weight: var(--ref-font-weight-medium);
+  --comp-btn-primary-elevation: var(--sys-elevation-none);
+  --comp-btn-primary-elevation-hover: var(--sys-elevation-low);
+
+  /* ── Button: Secondary ── */
+  --comp-btn-secondary-bg: var(--sys-color-surface);
+  --comp-btn-secondary-bg-hover: var(--sys-color-surface-highlight);
+  --comp-btn-secondary-bg-disabled: var(--sys-color-surface);
+  --comp-btn-secondary-border: var(--sys-color-primary);
+  --comp-btn-secondary-border-width: var(--ref-border-width-thin);
+  --comp-btn-secondary-text: var(--sys-color-primary);
+  --comp-btn-secondary-text-disabled: var(--sys-color-on-surface-disabled);
+  --comp-btn-secondary-shape: var(--sys-shape-md);
+  --comp-btn-secondary-height: var(--ref-sizing-md);
+  --comp-btn-secondary-px: var(--sys-spacing-lg);
+  --comp-btn-secondary-font-size: var(--sys-typescale-body-size);
+  --comp-btn-secondary-font-weight: var(--ref-font-weight-medium);
+
+  /* ── Button: Text ── */
+  --comp-btn-text-bg: transparent;
+  --comp-btn-text-bg-hover: var(--sys-color-surface-highlight);
+  --comp-btn-text-text: var(--sys-color-on-surface);
+  --comp-btn-text-shape: var(--sys-shape-md);
+  --comp-btn-text-height: var(--ref-sizing-md);
+  --comp-btn-text-px: var(--sys-spacing-sm);
+  --comp-btn-text-font-weight: var(--ref-font-weight-medium);
+
+  /* ── Button: Danger ── */
+  --comp-btn-danger-bg: var(--sys-color-error);
+  --comp-btn-danger-bg-hover: var(--sys-color-error-hover);
+  --comp-btn-danger-bg-disabled: var(--sys-color-surface-container);
+  --comp-btn-danger-text: var(--sys-color-on-primary);
+  --comp-btn-danger-shape: var(--sys-shape-md);
+  --comp-btn-danger-height: var(--ref-sizing-md);
+  --comp-btn-danger-px: var(--sys-spacing-lg);
+
+  /* ── Badge ── */
+  --comp-badge-shape: var(--sys-shape-full);
+  --comp-badge-height: var(--ref-sizing-xs);
+  --comp-badge-px: var(--sys-spacing-sm);
+  --comp-badge-py: var(--sys-spacing-xs);
+  --comp-badge-font-size: var(--sys-typescale-label-size);
+  --comp-badge-font-weight: var(--sys-typescale-label-weight);
+  --comp-badge-success-bg: var(--sys-color-success-container);
+  --comp-badge-success-text: var(--sys-color-on-success);
+  --comp-badge-warning-bg: var(--sys-color-warning-container);
+  --comp-badge-warning-text: var(--sys-color-on-warning);
+  --comp-badge-error-bg: var(--sys-color-error-container);
+  --comp-badge-error-text: var(--sys-color-on-error);
+  --comp-badge-info-bg: var(--sys-color-info-container);
+  --comp-badge-info-text: var(--sys-color-on-info);
+
+  /* ── Card ── */
+  --comp-card-bg: var(--sys-color-surface);
+  --comp-card-shape: var(--sys-shape-lg);
+  --comp-card-elevation: var(--sys-elevation-low);
+  --comp-card-elevation-hover: var(--sys-elevation-medium);
+  --comp-card-border: var(--sys-color-outline);
+  --comp-card-border-width: var(--ref-border-width-thin);
+  --comp-card-padding: var(--sys-spacing-xl);
+  --comp-card-gap: var(--sys-spacing-lg);
+
+  /* ── Card: Stat ── */
+  --comp-card-stat-bg: var(--sys-color-surface);
+  --comp-card-stat-shape: var(--sys-shape-lg);
+  --comp-card-stat-padding: var(--sys-spacing-xl);
+  --comp-card-stat-gap: var(--sys-spacing-sm);
+  --comp-card-stat-title-size: var(--sys-typescale-label-size);
+  --comp-card-stat-title-weight: var(--sys-typescale-label-weight);
+  --comp-card-stat-title-color: var(--sys-color-on-surface-variant);
+  --comp-card-stat-value-size: var(--sys-typescale-display-size);
+  --comp-card-stat-value-weight: var(--sys-typescale-display-weight);
+  --comp-card-stat-value-color: var(--sys-color-on-surface);
+
+  /* ── Table ── */
+  --comp-table-bg: var(--sys-color-surface);
+  --comp-table-shape: var(--sys-shape-lg);
+  --comp-table-header-bg: var(--sys-color-surface-container);
+  --comp-table-header-text: var(--sys-color-on-surface-variant);
+  --comp-table-header-font-size: var(--sys-typescale-label-size);
+  --comp-table-header-font-weight: var(--sys-typescale-label-weight);
+  --comp-table-header-px: var(--sys-spacing-lg);
+  --comp-table-header-py: var(--sys-spacing-md);
+  --comp-table-row-bg: var(--sys-color-surface);
+  --comp-table-row-bg-hover: var(--sys-color-surface-highlight);
+  --comp-table-row-bg-selected: var(--sys-color-surface-highlight);
+  --comp-table-row-text: var(--sys-color-on-surface);
+  --comp-table-row-font-size: var(--sys-typescale-body-size);
+  --comp-table-row-height: var(--ref-sizing-lg);
+  --comp-table-row-px: var(--sys-spacing-lg);
+  --comp-table-row-py: var(--sys-spacing-md);
+  --comp-table-row-border: var(--sys-color-outline);
+  --comp-table-row-border-width: var(--ref-border-width-thin);
+  --comp-table-pagination-height: var(--ref-sizing-lg);
+  --comp-table-pagination-shape: var(--sys-shape-md);
+  --comp-table-pagination-active-bg: var(--sys-color-primary);
+  --comp-table-pagination-active-text: var(--sys-color-on-primary);
+
+  /* ── Input ── */
+  --comp-input-bg: var(--sys-color-surface);
+  --comp-input-shape: var(--sys-shape-md);
+  --comp-input-height: var(--ref-sizing-md);
+  --comp-input-border: var(--sys-color-outline-variant);
+  --comp-input-border-hover: var(--sys-color-on-surface-subtle);
+  --comp-input-border-focus: var(--sys-color-primary);
+  --comp-input-border-error: var(--sys-color-error);
+  --comp-input-border-width: var(--ref-border-width-thin);
+  --comp-input-border-width-focus: var(--ref-border-width-medium);
+  --comp-input-text: var(--sys-color-on-surface);
+  --comp-input-placeholder: var(--sys-color-on-surface-disabled);
+  --comp-input-font-size: var(--sys-typescale-body-size);
+  --comp-input-px: var(--sys-spacing-md);
+  --comp-input-py: var(--sys-spacing-sm);
+  --comp-input-icon-size: var(--sys-icon-size-sm);
+  --comp-input-icon-color: var(--sys-icon-color-secondary);
+
+  /* ── Select ── */
+  --comp-select-trigger-bg: var(--sys-color-surface);
+  --comp-select-trigger-shape: var(--sys-shape-md);
+  --comp-select-trigger-height: var(--ref-sizing-md);
+  --comp-select-trigger-border: var(--sys-color-outline-variant);
+  --comp-select-trigger-px: var(--sys-spacing-md);
+  --comp-select-dropdown-bg: var(--sys-color-surface);
+  --comp-select-dropdown-shape: var(--sys-shape-lg);
+  --comp-select-dropdown-elevation: var(--sys-elevation-high);
+  --comp-select-option-bg-hover: var(--sys-color-surface-highlight);
+  --comp-select-option-bg-selected: var(--sys-color-surface-selected);
+  --comp-select-option-font-size: var(--sys-typescale-body-size);
+  --comp-select-option-py: var(--sys-spacing-sm);
+  --comp-select-option-px: var(--sys-spacing-md);
+
+  /* ── Sidebar ── */
+  --comp-sidebar-bg: var(--sys-color-surface-dim);
+  --comp-sidebar-width: var(--sys-grid-sidebar-width);
+  --comp-sidebar-width-collapsed: var(--sys-grid-sidebar-width-collapsed);
+  --comp-sidebar-padding: var(--sys-spacing-md);
+  --comp-sidebar-item-bg: transparent;
+  --comp-sidebar-item-bg-hover: var(--sys-color-surface-highlight);
+  --comp-sidebar-item-bg-active: var(--sys-color-surface-selected);
+  --comp-sidebar-item-shape: var(--sys-shape-md);
+  --comp-sidebar-item-height: var(--ref-sizing-md);
+  --comp-sidebar-item-px: var(--sys-spacing-md);
+  --comp-sidebar-item-gap: var(--sys-spacing-sm);
+  --comp-sidebar-item-text: var(--sys-color-on-surface-variant);
+  --comp-sidebar-item-text-active: var(--sys-color-on-surface);
+  --comp-sidebar-item-font-size: var(--sys-typescale-body-size);
+  --comp-sidebar-item-icon-size: var(--sys-icon-size-md);
+  --comp-sidebar-item-icon-color: var(--sys-icon-color-secondary);
+  --comp-sidebar-item-icon-color-active: var(--sys-icon-color-primary);
+  --comp-sidebar-section-font-size: var(--sys-typescale-label-size);
+  --comp-sidebar-section-font-weight: var(--sys-typescale-label-weight);
+  --comp-sidebar-section-color: var(--sys-color-on-surface-subtle);
+  --comp-sidebar-section-margin-top: var(--sys-spacing-2xl);
+
+  /* ── Dialog ── */
+  --comp-dialog-bg: var(--sys-color-surface);
+  --comp-dialog-shape: var(--sys-shape-lg);
+  --comp-dialog-elevation: var(--sys-elevation-highest);
+  --comp-dialog-padding: var(--sys-spacing-2xl);
+  --comp-dialog-gap: var(--sys-spacing-lg);
+  --comp-dialog-title-size: var(--sys-typescale-headline-md-size);
+  --comp-dialog-title-weight: var(--sys-typescale-headline-md-weight);
+  --comp-dialog-title-color: var(--sys-color-on-surface);
+  --comp-dialog-body-size: var(--sys-typescale-body-size);
+  --comp-dialog-body-color: var(--sys-color-on-surface-variant);
+  --comp-dialog-overlay-opacity: var(--ref-opacity-overlay);
+
+  /* ── Toggle ── */
+  --comp-toggle-track-off: var(--sys-color-outline-variant);
+  --comp-toggle-track-on: var(--sys-color-primary);
+  --comp-toggle-thumb: var(--sys-color-surface);
+  --comp-toggle-thumb-elevation: var(--sys-elevation-low);
+  --comp-toggle-shape: var(--sys-shape-full);
+  --comp-toggle-track-height: var(--ref-sizing-xs);
+  --comp-toggle-thumb-size: var(--ref-icon-size-md);
+  --comp-toggle-duration: var(--sys-motion-duration-fast);
+  --comp-toggle-easing: var(--sys-motion-easing-standard);
+
+  /* ── Tooltip ── */
+  --comp-tooltip-bg: var(--sys-color-on-surface);
+  --comp-tooltip-shape: var(--sys-shape-xs);
+  --comp-tooltip-elevation: var(--sys-elevation-medium);
+  --comp-tooltip-text: var(--sys-color-on-primary);
+  --comp-tooltip-font-size: var(--sys-typescale-caption-size);
+  --comp-tooltip-px: var(--sys-spacing-sm);
+  --comp-tooltip-py: var(--sys-spacing-xs);
+
+  /* ── Toast ── */
+  --comp-toast-bg: var(--sys-color-surface);
+  --comp-toast-shape: var(--sys-shape-lg);
+  --comp-toast-elevation: var(--sys-elevation-highest);
+  --comp-toast-padding: var(--sys-spacing-lg);
+  --comp-toast-gap: var(--sys-spacing-md);
+  --comp-toast-title-size: var(--sys-typescale-title-size);
+  --comp-toast-title-weight: var(--sys-typescale-title-weight);
+  --comp-toast-title-color: var(--sys-color-on-surface);
+  --comp-toast-body-size: var(--sys-typescale-body-size);
+  --comp-toast-body-color: var(--sys-color-on-surface-variant);
+  --comp-toast-success-icon: var(--sys-color-success);
+  --comp-toast-warning-icon: var(--sys-color-warning);
+  --comp-toast-error-icon: var(--sys-color-error);
+  --comp-toast-info-icon: var(--sys-color-info);
+
+  /* ── Batch Action Bar ── */
+  --comp-batch-bar-bg: var(--sys-color-surface);
+  --comp-batch-bar-shape: var(--sys-shape-lg);
+  --comp-batch-bar-elevation: var(--sys-elevation-high);
+  --comp-batch-bar-py: var(--sys-spacing-md);
+  --comp-batch-bar-px: var(--sys-spacing-lg);
+  --comp-batch-bar-gap: var(--sys-spacing-sm);
+}
